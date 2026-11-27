@@ -5,10 +5,31 @@ namespace CoBuildAPI.Data;
 
 public class AppDatabaseContext(DbContextOptions<AppDatabaseContext> options) : DbContext(options)
 {
+	public DbSet<DeveloperProfile> DeveloperProfiles { get; set; }
+
 	public DbSet<Project> Projects { get; set; }
+	public DbSet<User> Users { get; set; }
+	public DbSet<ProjectContributorApplication> ProjectContributorApplications { get; set; }
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
+		modelBuilder.Entity<DeveloperProfile>(entity =>
+		{
+			entity.ToTable("Projects");
+			entity.Property(entity => entity.Id).HasColumnName("id");
+			entity.Property(entity => entity.UserId).HasColumnName("user_id");
+			entity.Property(entity => entity.UserName).HasColumnName("user_name");
+			entity.Property(entity => entity.DisplayName).HasColumnName("display_name");
+			entity.Property(entity => entity.Bio).HasColumnName("bio");
+			entity.Property(entity => entity.AvatarUrl).HasColumnName("avatar_url");
+			entity
+				.Property(entity => entity.AvailableHoursPerWeek)
+				.HasColumnName("available_hours_per_week");
+			entity.Property(entity => entity.Timezone).HasColumnName("timezone");
+
+			// entity.HasOne<User>()
+		});
+
 		modelBuilder.Entity<Project>(entity =>
 		{
 			entity.ToTable("Projects");
