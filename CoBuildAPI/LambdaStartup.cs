@@ -1,4 +1,6 @@
-﻿namespace CoBuildAPI;
+﻿using FastEndpoints;
+
+namespace CoBuildAPI;
 
 public class LambdaStartup(IConfiguration configuration)
 {
@@ -13,10 +15,11 @@ public class LambdaStartup(IConfiguration configuration)
 	}
 
 	// This method gets called by the runtime. Use this method to configure the HTTP request pipeline
-	public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+	public void Configure(IApplicationBuilder app)
 	{
-		app.UseHttpsRedirection();
+		app.UseFastEndpoints();
 
+		app.UseHttpsRedirection();
 		app.UseRouting();
 
 		app.UseAuthorization();

@@ -1,3 +1,5 @@
+using FastEndpoints;
+
 namespace CoBuildAPI;
 
 public class LocalStartup(IConfiguration configuration)
@@ -6,10 +8,14 @@ public class LocalStartup(IConfiguration configuration)
 
 	public void ConfigureServices(IServiceCollection services)
 	{
-		services.AddControllers();
+		services.AddFastEndpoints();
 		services.AddApplicationServices();
 		services.AddDatabase(Configuration);
 		services.AddEndpointsApiExplorer();
+		// services.AddAuthentication(options =>
+		// {
+		// 	options.DefaultAuthenticateScheme = JwtBread
+		// });
 	}
 
 	public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -24,7 +30,7 @@ public class LocalStartup(IConfiguration configuration)
 
 		app.UseEndpoints(endpoints =>
 		{
-			endpoints.MapControllers();
+			endpoints.MapFastEndpoints();
 		});
 	}
 }
