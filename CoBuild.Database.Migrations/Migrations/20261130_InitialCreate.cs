@@ -8,7 +8,7 @@ public class InitialCreate : Migration
 	public override void Up()
 	{
 		Create.Schema("users");
-		Create.Schema("developer_profile");
+		Create.Schema("developer_profiles");
 		Create.Schema("projects");
 		Create.Schema("applications");
 		Create.Schema("memberships");
