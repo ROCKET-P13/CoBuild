@@ -1,4 +1,5 @@
-﻿using FastEndpoints;
+﻿using CoBuild.Modules.Users;
+using FastEndpoints;
 
 namespace CoBuildAPI;
 
@@ -9,8 +10,8 @@ public class LambdaStartup(IConfiguration configuration)
 	// This method gets called by the runtime. Use this method to add services to the container
 	public void ConfigureServices(IServiceCollection services)
 	{
+		services.AddUsersModule(Configuration);
 		services.AddControllers();
-		services.AddApplicationServices();
 		services.AddDatabase(Configuration);
 	}
 

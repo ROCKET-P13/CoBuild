@@ -13,9 +13,9 @@ public static class DependencyInjection
 {
 	public static IServiceCollection AddApplicationServices(this IServiceCollection services)
 	{
-		services.AddScoped<IUnitOfWork, UnitOfWork>();
-		services.AddScoped<IUserFactory, UserFactory>();
-		services.AddScoped<IUserRepository, UserRepository>();
+		// services.AddScoped<IUnitOfWork, UnitOfWork>();
+		// services.AddScoped<IUserFactory, UserFactory>();
+		// services.AddScoped<IUserRepository, UserRepository>();
 
 		return services;
 	}
