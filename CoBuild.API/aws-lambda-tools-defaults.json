@@ -1,0 +1,11 @@
+{
+  "Information": [
+    "Default values for AWS Lambda .NET CLI deployment."
+  ],
+  "profile": "",
+  "region": "",
+  "configuration": "Release",
+  "s3-prefix": "CoBuild.API/",
+  "template": "serverless.template",
+  "template-parameters": ""
+}
