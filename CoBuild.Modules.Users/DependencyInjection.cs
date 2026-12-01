@@ -3,6 +3,7 @@ using CoBuild.Database.Extensions;
 using CoBuild.Modules.Users.Application.Abstractions;
 using CoBuild.Modules.Users.Application.Factories;
 using CoBuild.Modules.Users.Application.UseCases.CreateOrGetUser;
+using CoBuild.Modules.Users.Application.UseCases.GetUserByAuthIdentity;
 using CoBuild.Modules.Users.Domain.Repositories;
 using CoBuild.Modules.Users.Infrastructure.Persistence;
 using CoBuild.Modules.Users.Infrastructure.Repositories;
@@ -36,6 +37,7 @@ public static class DependencyInjection
 		services.AddScoped<IUserFactory, UserFactory>();
 		services.AddScoped<IUsersUnitOfWork, UsersUnitOfWork>();
 		services.AddScoped<CreateOrGetUserHandler>();
+		services.AddScoped<GetUserByAuthIdentityHandler>();
 
 		return services;
 	}
