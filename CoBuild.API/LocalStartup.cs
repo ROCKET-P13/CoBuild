@@ -13,6 +13,17 @@ public class LocalStartup(IConfiguration configuration)
 		services.AddFastEndpoints();
 		services.AddUsersModule(Configuration);
 		services.AddAuth0Authentication(Configuration);
+
+		services.AddCors(options =>
+		{
+			options.AddPolicy(
+				"Frontend",
+				policy =>
+				{
+					policy.WithOrigins("http://localhost:5175").AllowAnyHeader().AllowAnyMethod();
+				}
+			);
+		});
 	}
 
 	public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -24,6 +35,8 @@ public class LocalStartup(IConfiguration configuration)
 
 		app.UseHttpsRedirection();
 		app.UseRouting();
+
+		app.UseCors("Frontend");
 
 		app.UseAuthentication();
 		app.UseAuthorization();

@@ -1,5 +1,6 @@
 using CoBuild.API.Configuration;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CoBuild.API.Authentication;
 
@@ -33,7 +34,9 @@ public static class Auth0AuthenticationExtensions
 				options.MapInboundClaims = false;
 			});
 
-		services.AddAuthorization();
+		services
+			.AddAuthorizationBuilder()
+			.SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 
 		return services;
 	}
