@@ -57,5 +57,5 @@ TestResult.xml
 nunit-*.xml
 
 # Environment-specific configuration
-**/appsettings.*.json
-!**/appsettings.Development.json
+**/**/appsettings.*.json
+!**/**/appsettings.Development.json
