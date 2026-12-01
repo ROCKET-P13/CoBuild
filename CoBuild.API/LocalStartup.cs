@@ -22,5 +22,10 @@ public class LocalStartup(IConfiguration configuration)
 
 		app.UseHttpsRedirection();
 		app.UseRouting();
+
+		app.UseEndpoints(endpoints =>
+		{
+			endpoints.MapFastEndpoints();
+		});
 	}
 }
