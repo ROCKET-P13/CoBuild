@@ -1,3 +1,4 @@
+using CoBuild.API.Authentication;
 using CoBuild.Modules.Users;
 using FastEndpoints;
 
@@ -11,6 +12,7 @@ public class LocalStartup(IConfiguration configuration)
 	{
 		services.AddFastEndpoints();
 		services.AddUsersModule(Configuration);
+		services.AddAuth0Authentication(Configuration);
 	}
 
 	public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -22,6 +24,9 @@ public class LocalStartup(IConfiguration configuration)
 
 		app.UseHttpsRedirection();
 		app.UseRouting();
+
+		app.UseAuthentication();
+		app.UseAuthorization();
 
 		app.UseEndpoints(endpoints =>
 		{
