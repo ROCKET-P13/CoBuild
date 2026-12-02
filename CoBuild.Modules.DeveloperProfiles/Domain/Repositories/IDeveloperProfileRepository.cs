@@ -4,9 +4,9 @@ namespace CoBuild.Modules.DeveloperProfiles.Domain.Repositories;
 
 public interface IDeveloperProfileRepository
 {
-	Task<DeveloperProfile> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+	Task<DeveloperProfile?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
-	Task<DeveloperProfile> GetByUserIdAsync(
+	Task<DeveloperProfile?> GetByUserIdAsync(
 		Guid userId,
 		CancellationToken cancellationToken = default
 	);
