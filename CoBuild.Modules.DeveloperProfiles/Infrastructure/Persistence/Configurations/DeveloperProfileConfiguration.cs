@@ -2,7 +2,7 @@ using CoBuild.Modules.DeveloperProfiles.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CoBuild.Modules.DeveloperProfiles.Infrastructure.Persistence.Configuration;
+namespace CoBuild.Modules.DeveloperProfiles.Infrastructure.Persistence.Configurations;
 
 public sealed class DeveloperProfileConfiguration : IEntityTypeConfiguration<DeveloperProfile>
 {
