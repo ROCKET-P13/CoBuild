@@ -2,7 +2,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CoBuild.Database\CoBuild.Database.csproj" />
-    <ProjectReference Include="..\CoBuild.Modules.Users\CoBuild.Modules.Users.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
