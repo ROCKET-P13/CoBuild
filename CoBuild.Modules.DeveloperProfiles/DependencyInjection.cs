@@ -1,5 +1,7 @@
 using CoBuild.Database.Configuration;
 using CoBuild.Database.Extensions;
+using CoBuild.Modules.DeveloperProfiles.Application.Abstractions;
+using CoBuild.Modules.DeveloperProfiles.Application.Factories;
 using CoBuild.Modules.DeveloperProfiles.Application.UseCases.GetDeveloperProfile;
 using CoBuild.Modules.DeveloperProfiles.Domain.Repositories;
 using CoBuild.Modules.DeveloperProfiles.Infrastructure.Persistence;
@@ -32,6 +34,8 @@ public static class DependencyInjection
 
 		services.AddScoped<IDeveloperProfileRepository, DeveloperProfileRepository>();
 		services.AddScoped<GetDeveloperProfileHandler>();
+		services.AddScoped<IDeveloperProfilesUnitOfWork, DeveloperProfilesUnitOfWork>();
+		services.AddScoped<IDeveloperProfileFactory, DeveloperProfileFactory>();
 
 		return services;
 	}
