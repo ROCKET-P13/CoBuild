@@ -30,6 +30,17 @@ public sealed class DeveloperProfileRepository(DeveloperProfilesDatabaseContext 
 		);
 	}
 
+	public Task<DeveloperProfile?> GetByUserNameAsync(
+		string userName,
+		CancellationToken cancellationToken = default
+	)
+	{
+		return context.DeveloperProfiles.FirstOrDefaultAsync(
+			profile => profile.UserName == userName,
+			cancellationToken
+		);
+	}
+
 	public async Task AddAsync(
 		DeveloperProfile developerProfile,
 		CancellationToken cancellationToken = default

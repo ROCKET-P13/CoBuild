@@ -11,6 +11,11 @@ public interface IDeveloperProfileRepository
 		CancellationToken cancellationToken = default
 	);
 
+	Task<DeveloperProfile?> GetByUserNameAsync(
+		string userName,
+		CancellationToken cancellationToken = default
+	);
+
 	Task AddAsync(DeveloperProfile developerProfile, CancellationToken cancellationToken = default);
 
 	Task UpdateAsync(
