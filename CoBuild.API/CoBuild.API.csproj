@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CoBuild.Modules.Users\CoBuild.Modules.Users.csproj" />
+    <ProjectReference Include="..\CoBuild.Modules.DeveloperProfiles\CoBuild.Modules.DeveloperProfiles.csproj" />
   </ItemGroup>
 
 </Project>

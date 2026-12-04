@@ -1,4 +1,5 @@
 using CoBuild.API.Authentication;
+using CoBuild.Modules.DeveloperProfiles;
 using CoBuild.Modules.Users;
 using FastEndpoints;
 
@@ -12,6 +13,7 @@ public class LambdaStartup(IConfiguration configuration)
 	{
 		services.AddFastEndpoints();
 		services.AddUsersModule(Configuration);
+		services.AddDeveloperProfilesModule(Configuration);
 		services.AddAuth0Authentication(Configuration);
 	}
 
