@@ -1,6 +1,8 @@
+using System.Data;
 using CoBuild.Modules.DeveloperProfiles.Application.UseCases.CreateDeveloperProfile;
 using CoBuild.Modules.Users.Application.UseCases.GetUserByAuthIdentity;
 using FastEndpoints;
+using FluentValidation;
 
 namespace CoBuild.API.Endpoints.DeveloperProfiles;
 
@@ -89,3 +91,60 @@ public sealed record CreateDeveloperProfileResponse(
 	int? AvailableHoursPerWeek,
 	string Timezone
 );
+
+public sealed class CreateDeveloperProfileRequestValidator
+	: Validator<CreateDeveloperProfileRequest>
+{
+	public CreateDeveloperProfileRequestValidator()
+	{
+		RuleFor(x => x.UserName)
+			.NotEmpty()
+			.MinimumLength(3)
+			.MaximumLength(50)
+			.Matches("^[a-zA-Z0-9_-]+$")
+			.WithMessage("Username can only contain letters, numbers, underscores, and hyphens.");
+
+		RuleFor(x => x.DisplayName).NotEmpty().MaximumLength(100);
+
+		RuleFor(x => x.Bio).MaximumLength(2000);
+
+		RuleFor(x => x.AvatarUrl)
+			.MaximumLength(2048)
+			.Must(BeAValidUrl)
+			.When(x => !string.IsNullOrWhiteSpace(x.AvatarUrl))
+			.WithMessage("Avatar URL must be a valid absolute URL");
+
+		RuleFor(x => x.AvailableHoursPerWeek)
+			.InclusiveBetween(0, 168)
+			.When(x => x.AvailableHoursPerWeek.HasValue);
+
+		RuleFor(x => x.Timezone)
+			.NotEmpty()
+			.MaximumLength(100)
+			.Must(BeValidTimezone)
+			.WithMessage("Timezone must be a valid timezone identifier");
+	}
+
+	private static bool BeAValidUrl(string? value)
+	{
+		return Uri.TryCreate(value, UriKind.Absolute, out var uri)
+			&& (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+	}
+
+	private static bool BeValidTimezone(string value)
+	{
+		try
+		{
+			TimeZoneInfo.FindSystemTimeZoneById(value);
+			return true;
+		}
+		catch (TimeZoneNotFoundException)
+		{
+			return false;
+		}
+		catch (InvalidTimeZoneException)
+		{
+			return false;
+		}
+	}
+}
