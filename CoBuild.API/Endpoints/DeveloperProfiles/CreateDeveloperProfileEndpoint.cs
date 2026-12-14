@@ -62,12 +62,24 @@ public sealed class CreateDeveloperProfileEndpoint(
 		}
 		catch (DeveloperProfileAlreadyExistsException)
 		{
-			HttpContext.Response.StatusCode = StatusCodes.Status409Conflict;
+			await HttpContext.Response.WriteAsJsonAsync(
+				new CreateDeveloperProfileErrorResponse(
+					"developer_profile_already_exists",
+					"You already have a developer profile."
+				),
+				cancellationToken
+			);
 			return;
 		}
 		catch (DeveloperProfileUserNameAlreadyTakenException)
 		{
-			HttpContext.Response.StatusCode = StatusCodes.Status409Conflict;
+			await HttpContext.Response.WriteAsJsonAsync(
+				new CreateDeveloperProfileErrorResponse(
+					"username_already_taken",
+					"This username is already taken"
+				),
+				cancellationToken
+			);
 			return;
 		}
 
@@ -106,6 +118,8 @@ public sealed record CreateDeveloperProfileResponse(
 	int? AvailableHoursPerWeek,
 	string Timezone
 );
+
+public sealed record CreateDeveloperProfileErrorResponse(string Code, string Message);
 
 public sealed class CreateDeveloperProfileRequestValidator
 	: Validator<CreateDeveloperProfileRequest>
