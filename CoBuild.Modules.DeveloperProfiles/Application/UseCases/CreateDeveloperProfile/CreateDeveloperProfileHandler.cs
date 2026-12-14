@@ -25,8 +25,9 @@ public sealed class CreateDeveloperProfileHandler(
 			throw new InvalidOperationException("A developer profile already exists for this user");
 		}
 
+		var userName = command.UserName.Trim().ToLowerInvariant();
 		var existingUserName = await developerProfileRepository.GetByUserNameAsync(
-			command.UserName,
+			userName,
 			cancellationToken
 		);
 
@@ -39,7 +40,7 @@ public sealed class CreateDeveloperProfileHandler(
 			new DeveloperProfileFactoryDTO
 			{
 				UserId = command.UserId,
-				UserName = command.UserName,
+				UserName = userName,
 				DisplayName = command.DisplayName,
 				Bio = command.Bio,
 				AvatarUrl = command.AvatarUrl,
