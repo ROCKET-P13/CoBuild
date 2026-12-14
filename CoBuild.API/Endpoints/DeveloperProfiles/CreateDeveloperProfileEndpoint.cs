@@ -1,4 +1,4 @@
-using System.Data;
+using CoBuild.Modules.DeveloperProfiles.Application.Exceptions;
 using CoBuild.Modules.DeveloperProfiles.Application.UseCases.CreateDeveloperProfile;
 using CoBuild.Modules.Users.Application.UseCases.GetUserByAuthIdentity;
 using FastEndpoints;
@@ -43,18 +43,33 @@ public sealed class CreateDeveloperProfileEndpoint(
 			return;
 		}
 
-		var result = await createDeveloperProfileHandler.HandleAsync(
-			new CreateDeveloperProfileCommand(
-				user.Id,
-				request.UserName,
-				request.DisplayName,
-				request.Bio,
-				request.AvatarUrl,
-				request.AvailableHoursPerWeek,
-				request.Timezone
-			),
-			cancellationToken
-		);
+		CreateDeveloperProfileResult result;
+
+		try
+		{
+			result = await createDeveloperProfileHandler.HandleAsync(
+				new CreateDeveloperProfileCommand(
+					user.Id,
+					request.UserName,
+					request.DisplayName,
+					request.Bio,
+					request.AvatarUrl,
+					request.AvailableHoursPerWeek,
+					request.Timezone
+				),
+				cancellationToken
+			);
+		}
+		catch (DeveloperProfileAlreadyExistsException)
+		{
+			HttpContext.Response.StatusCode = StatusCodes.Status409Conflict;
+			return;
+		}
+		catch (DeveloperProfileUserNameAlreadyTakenException)
+		{
+			HttpContext.Response.StatusCode = StatusCodes.Status409Conflict;
+			return;
+		}
 
 		await Send.OkAsync(
 			new CreateDeveloperProfileResponse(

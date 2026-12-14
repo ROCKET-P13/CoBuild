@@ -1,4 +1,5 @@
 using CoBuild.Modules.DeveloperProfiles.Application.Abstractions;
+using CoBuild.Modules.DeveloperProfiles.Application.Exceptions;
 using CoBuild.Modules.DeveloperProfiles.Application.Factories;
 using CoBuild.Modules.DeveloperProfiles.Domain.Repositories;
 
@@ -22,7 +23,7 @@ public sealed class CreateDeveloperProfileHandler(
 
 		if (existingProfile is not null)
 		{
-			throw new InvalidOperationException("A developer profile already exists for this user");
+			throw new DeveloperProfileAlreadyExistsException();
 		}
 
 		var userName = command.UserName.Trim().ToLowerInvariant();
@@ -33,7 +34,7 @@ public sealed class CreateDeveloperProfileHandler(
 
 		if (existingUserName is not null)
 		{
-			throw new InvalidOperationException("This username is already taken");
+			throw new DeveloperProfileUserNameAlreadyTakenException();
 		}
 
 		var developerProfile = developerProfileFactory.Create(
